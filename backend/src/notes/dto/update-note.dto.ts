@@ -1,5 +1,5 @@
 import { IsArray, IsBoolean, IsNotEmpty, IsOptional, IsString, MaxLength, ValidateNested } from "class-validator";
-import { categoryDto } from "./notes.category-dto";
+import { categoryDto } from "./notes-category.dto";
 import { Type } from "class-transformer";
 
 
@@ -13,11 +13,15 @@ export class updateNoteDto {
     @IsNotEmpty()
     @IsOptional()
     @MaxLength(500)
-    readonly body?: string;
+    readonly content?: string;
+
+    @IsBoolean()
+    @IsOptional()
+    readonly archived?: boolean;
 
     @IsArray()
     @ValidateNested({each: true})
     @IsOptional()
     @Type(() => categoryDto)
-    readonly category?: categoryDto[];
+    readonly categories?: categoryDto[];
 }

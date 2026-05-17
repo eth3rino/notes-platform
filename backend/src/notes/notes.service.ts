@@ -1,43 +1,92 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { createNoteDto } from './dto/create-note.dto';
+import { updateNoteDto } from './dto/update-note.dto';
+import { getNotesDto } from './dto/get-notes.dto';
 
 @Injectable()
 export class NotesService {
+    constructor(private prisma: PrismaService) { }
 
-    getAllNotes(){
-        // TODO
-        // Get all notes from db
+    async getAllNotes(userId: number, query: getNotesDto) {
+        const allNotes = await this.prisma.note.findMany({
+            where: { 
+                userId: userId,
+                archived: query.archived,
+                categories: query.categories ? {
+                    some: {
+                        category: {name: query.categories}
+                    }
+                } : undefined
+            }
+        });
+        return allNotes;
     }
 
-    getNoteById(id:number){
-        // TODO 
-        // Get note by id from db
+    async getNoteById(noteId: number, userId: number) {
+        const note = await this.prisma.note.findFirst({
+            where: { id: noteId, userId: userId }
+        })
+        if (!note) throw new NotFoundException('Note not found');
+        return note;
     }
 
-    createNote(note){
-        // TODO
-        // Validate note structure
-
-        // Create valid note for db
-
-        // Send note to db
-    }   
-
-    deleteNote(id: number){
-        // TODO
-        // Delete note by id from db
+    async createNote(note: createNoteDto, userId: number) {
+        return await this.prisma.note.create({
+            data: {
+                title: note.title,
+                content: note.content,
+                categories: note.categories?.length ? {
+                    create: note.categories.map(category => ({
+                        category: {
+                            connectOrCreate: {
+                                where: { name: category.name },
+                                create: { name: category.name }
+                            }
+                        }
+                    }))
+                } : undefined,
+                user: {
+                    connect: { id: userId }
+                },
+            }
+        })
     }
 
-    updateNote(id:number){
-        // TODO
-        // Validate updated note structure
-        
-        // Create valid note for db
-
-        // Send updated note to db
+    async deleteNote(noteId: number, userId: number) {
+        const note = await this.prisma.note.findFirst({
+            where: { id: noteId, userId: userId }
+        })
+        if (!note) throw new NotFoundException('Note not found');
+        return await this.prisma.note.delete({
+            where: { id: noteId }
+        })
     }
 
+    async updateNote(note: updateNoteDto, noteId: number, userId: number) {
+        const noteToUpdate = await this.prisma.note.findFirst({
+            where: { id: noteId, userId: userId }
+        })
+        if (!noteToUpdate) throw new NotFoundException('Note not found');
+        return await this.prisma.note.update({
+            where: { id: noteId },
+            data: {
+                title: note.title,
+                content: note.content,
+                archived: note.archived,
+                categories: note.categories?.length ? {
+                    deleteMany: { noteId: noteId },
+                    create: note.categories.map(category => ({
+                        category: {
+                            connectOrCreate: {
+                                where: { name: category.name },
+                                create: { name: category.name }
+                            }
+                        }
+                    }))
+                } : undefined
 
-    validateNoteDto(note) {
-        // TODO     don't know yet..
+            }
+        })
     }
 }

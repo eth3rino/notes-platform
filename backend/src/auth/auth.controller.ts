@@ -1,24 +1,21 @@
-import { Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
+import { UserDto } from './dto/user.dto';
+import { AuthService } from './auth.service';
+import { Public } from './public.decorator';
 
 @Controller('auth')
 export class AuthController {
+    constructor(private authService: AuthService) {}
 
+    @Public()
     @Post('login')
-    login(user){
-        // TODO
-        // Validate user structure
-
-        // 
+    logIn(@Body() user: UserDto){
+        return this.authService.logIn(user)
     }
-
-    register(user){
-        // TODO
-        // Validate user structure
-
-        // check for incompatibilities/overriding
-
-        // create new user in db
-
-        // return
+ 
+    @Public()
+    @Post('signin')
+    register(@Body() user: UserDto){
+        return this.authService.register(user)
     }
 }

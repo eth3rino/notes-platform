@@ -1,44 +1,40 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, Req } from '@nestjs/common';
 import { NotesService } from './notes.service';
-import { createNoteDto } from './dto/notes.create-note-dto';
-import { updateNoteDto } from './dto/notes.update-note-dto';
+import { createNoteDto } from './dto/create-note.dto';
+import { updateNoteDto } from './dto/update-note.dto';
+import { getNotesDto } from './dto/get-notes.dto';
 
 @Controller('notes')
 export class NotesController {
     constructor(private notesService: NotesService){}
 
     @Get()
-    getAllNotes(){
-        return this.notesService.getAllNotes()
+    getAllNotes(@Req() req: any, @Query() query: getNotesDto){
+        const userId: number = req['user'].userId;
+        return this.notesService.getAllNotes(userId, query)
     }
 
     @Get(':id')
-    getNoteById(@Param('id') id: number){
-        return this.notesService.getNoteById(id)
+    getNoteById(@Param('id', ParseIntPipe) id: number, @Req() req: any){
+        const userId: number = req['user'].userId;
+        return this.notesService.getNoteById(id, userId)
     }
 
     @Post()
-    createNote(@Body() note: createNoteDto, @Req() req: Request){
-        return this.notesService.createNote(note)
+    createNote(@Body() note: createNoteDto, @Req() req: any){
+        const userId: number = req['user'].userId;
+        return this.notesService.createNote(note, userId)
     }
 
     @Delete(':id')
-    deleteNote(@Param('id') id: number, @Req() req: Request){
-        return this.notesService.deleteNote(id)
+    deleteNote(@Param('id', ParseIntPipe) id: number, @Req() req: any){
+        const userId: number = req['user'].userId;
+        return this.notesService.deleteNote(id, userId)
     }
 
     @Patch(':id')
-    updateNote(@Param('id') id: number, @Body() note: updateNoteDto, @Req() req: Request){
-        return this.notesService.updateNote(id)
-    }
-
-    @Patch(':id')
-    archiveNote(@Param('id') id: number, @Req() req: Request){
-
-    }
-    
-    @Patch(':id')
-    unarchiveNote(@Param('id') id: number, @Req() req: Request){
-        
+    updateNote(@Param('id', ParseIntPipe) id: number, @Body() note: updateNoteDto, @Req() req: any){
+        const userId: number = req['user'].userId;
+        return this.notesService.updateNote(note, id, userId)
     }
 }
