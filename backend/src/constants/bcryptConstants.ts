@@ -1,1 +1,1 @@
-export const saltRounds = process.env.BCRYPT_SALT_ROUNDS as string || 10;
+export const saltRounds = parseInt(process.env.BCRYPT_SALT_ROUNDS as string || '10');

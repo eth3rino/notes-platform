@@ -14,7 +14,7 @@ export class AuthController {
     }
  
     @Public()
-    @Post('signin')
+    @Post('register')
     register(@Body() user: UserDto){
         return this.authService.register(user)
     }

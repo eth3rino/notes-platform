@@ -18,6 +18,11 @@ export class NotesService {
                         category: {name: query.categories}
                     }
                 } : undefined
+            },
+            include: {
+                categories: {
+                    include: { category: true }
+                }
             }
         });
         return allNotes;
@@ -25,8 +30,14 @@ export class NotesService {
 
     async getNoteById(noteId: number, userId: number) {
         const note = await this.prisma.note.findFirst({
-            where: { id: noteId, userId: userId }
-        })
+            where: { id: noteId, userId: userId },
+            include: {
+                categories: {
+                    include: { category: true }
+                }
+            }
+        }
+        )
         if (!note) throw new NotFoundException('Note not found');
         return note;
     }
@@ -49,6 +60,13 @@ export class NotesService {
                 user: {
                     connect: { id: userId }
                 },
+            },
+            include: {
+                categories: {
+                    include: {
+                        category: true
+                    }
+                }
             }
         })
     }
