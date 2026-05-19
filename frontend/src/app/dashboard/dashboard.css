@@ -1,0 +1,112 @@
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--clr-background);
+  font-family: 'Poppins';
+}
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem;
+  padding: .5rem 1rem;
+  background-color: var(--clr-background-light);
+  color: var(--clr-primary);
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px var(--clr-separators);
+}
+.dashboard-header h1 {
+  margin-right: auto;
+  font-size: 2.3rem;
+  font-family: 'Cookie';
+  color: var(--clr-text-soft);
+}
+.dashboard-header .user{
+  color: var(--clr-text-soft);
+  font-size: .9rem;
+}
+.dashboard-header button {
+    padding: 8px 16px;
+    font-size: .9rem;
+    border: none;
+    border-radius: 100px;
+    background: var(--clr-primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.notes-container {
+    display: flex;
+    flex-direction: column;
+    margin: 0 2rem 2rem;
+    padding: 1rem 1rem;
+    background-color: var(--clr-background-light);
+    flex-grow: 1;
+}
+
+.notes-filters {
+    display: flex;
+    align-items: center;
+    color: var(--clr-primary);
+    background-color: var(--clr-background-lighter);
+    padding: .5rem 1rem;
+    gap: 20px;
+}
+.notes-filters .notes-title {
+    font-weight: bolder;
+    margin-right: auto;
+}
+.notes-filters .archived-button-group {
+    display: flex;
+    background-color: var(--clr-primary);
+    /* padding: 5px 15px; */
+    border-radius: 100px;
+    /* gap: 10px; */
+    overflow: hidden;
+    height: 85%;
+}
+.notes-filters .archived-button-group button {
+    background-color: transparent;
+    border: none;
+    color: white;
+    height: 100%;
+    padding: 5px 15px;
+    transition: .15s ease-in;
+}
+.notes-filters .archived-button-group button.active {
+    background-color: var(--clr-primary-hover);
+}
+
+.notes-filters select {
+    background-color: var(--clr-primary);
+    border: none;
+    color: white;
+    padding: 5px 15px;
+}
+.notes-filters select:hover {
+    background-color: var(--clr-primary-hover);
+    color: white;
+}
+.notes-filters select option {
+    background-color: var(--clr-primary);
+    color: white;
+    font-family: 'Poppins';
+}
+.notes-filters select option:hover {
+    background-color: var(--clr-primary-hover);
+    color: white;
+}
+
+
+.notes-list {
+    display: flex;
+    flex-direction: column;
+}
+.notes-list .note {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr auto
+}
+.notes-list .note h3 {
+}

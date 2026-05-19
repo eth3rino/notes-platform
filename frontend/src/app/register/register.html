@@ -1,0 +1,13 @@
+<div class="register-wrapper">
+  <div class="register-container">
+    <p class="register-title">Register for an account</p>
+    <hr>
+    <form [formGroup]="registerForm" class="register-form">
+        <input type="text" placeholder="Email" formControlName="email" />
+        <input type="password" placeholder="Password" formControlName="password"  />
+        <button type="submit" [disabled]="!registerForm.valid">Register</button>
+    </form>
+    <hr>
+    <a routerLink="/login">Already have an account? Log in here</a>
+  </div>
+</div>

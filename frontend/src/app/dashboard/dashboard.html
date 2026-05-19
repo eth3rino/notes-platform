@@ -1,0 +1,45 @@
+<div class="dashboard-wrapper">
+    <header class="dashboard-header">
+        <h1>Dashboard</h1>
+        <div class="user">{{useremail}}</div>
+        <button (click)="logout()">Logout</button>
+    </header>
+    <div class="notes-container">
+        <div class="notes-filters">
+            <h2 class="notes-title">My Notes</h2>
+            <div class="archived-button-group">
+                <button [class.active]="filterArchived() === 'active'" (click)="filterArchived.set('active')">Active</button>
+                <button [class.active]="filterArchived() === 'archived'" (click)="filterArchived.set('archived')">Archived</button>
+                <button [class.active]="filterArchived() === 'all'" (click)="filterArchived.set('all')">All</button>
+            </div>
+            <select>
+                <option value="">All Categories</option>
+                <option *ngFor="let category of categories()" [value]="category">
+                    {{category}}
+                </option>
+            </select>
+        </div>
+        <div class="notes-list">
+            <div class="note">
+                <h3>Title</h3>
+                <p>Content</p>
+                <p>Categories</p>
+                <p>Modified</p>
+                <p>Archived</p>
+                <div class="spacer"></div>
+            </div>
+            <div *ngFor="let note of notes()" class="note">
+                <h3>{{note.title}}</h3>
+                <p>{{note.content}}</p>
+                <p>{{note.categories!.map(nc => nc.category.name).join(', ')}}</p>
+                <p>{{note.updatedAt | date:'shortDate'}}</p>
+                <p>{{note.archived ? 'Yes' : 'No'}}</p>
+                <div class="buttons">
+                    <button (click)="editNote(note)"><i class="fa-solid fa-pen-to-square"></i></button>
+                    <button (click)="toggleArchive(note)"><i class= "fa-solid" [class]="note.archived ? 'fa-folder-minus' : 'fa-folder-plus'"></i></button>
+                    <button (click)="deleteNote(note)"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
