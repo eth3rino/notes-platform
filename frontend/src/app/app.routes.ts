@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 import { Login } from './login/login';
 import { Register } from './register/register';
 import { Dashboard } from './dashboard/dashboard';
+import { NoteDetail } from './note-detail/note-detail';
+import { Home } from './home/home';
+import { authGuard } from './guards/auth-guard';
+
 
 export const routes: Routes = [
     {
@@ -14,11 +18,16 @@ export const routes: Routes = [
     },
     {
         path: 'dashboard',
-        component: Dashboard
+        component: Dashboard,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'dashboard/note/:id',
+        component: NoteDetail,
+        canActivate: [authGuard]
     },
     {
         path: '',
-        redirectTo: 'login',
-        pathMatch: 'full'
+        component: Home
     }
 ];

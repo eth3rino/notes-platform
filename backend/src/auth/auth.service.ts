@@ -11,7 +11,7 @@ export class AuthService {
     async logIn(user) {
         // TODO
         const userId = await this.authenticateUserLogIn(user.email, user.password)
-        const payload = { sub: userId }
+        const payload = { sub: userId, email: user.email }
         return {access_token: await this.jwtService.signAsync(payload)}
     }
 

@@ -76,9 +76,14 @@ export class NotesService {
             where: { id: noteId, userId: userId }
         })
         if (!note) throw new NotFoundException('Note not found');
-        return await this.prisma.note.delete({
+        await this.prisma.$transaction([
+            this.prisma.noteCategory.deleteMany({
+            where: { noteId: noteId }
+            }),
+            this.prisma.note.delete({
             where: { id: noteId }
-        })
+            })
+        ]);
     }
 
     async updateNote(note: updateNoteDto, noteId: number, userId: number) {

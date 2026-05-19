@@ -44,6 +44,7 @@
     padding: 1rem 1rem;
     background-color: var(--clr-background-light);
     flex-grow: 1;
+    gap: 20px;
 }
 
 .notes-filters {
@@ -98,15 +99,95 @@
     background-color: var(--clr-primary-hover);
     color: white;
 }
+.notes-filters .new-note {
+    padding: 6px 12px;
+    font-size: .8rem;
+    border: none;
+    border-radius: 100px;
+    background: var(--clr-primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+}
+.notes-filters .new-note:hover {
+    background-color: var(--clr-primary-hover);
+}
 
 
 .notes-list {
     display: flex;
     flex-direction: column;
+    background-color: var(--clr-background-lighter);
 }
 .notes-list .note {
     display: grid;
-    grid-template-columns: 2fr 2fr 1fr 1fr auto
+    gap: 20px;
+    grid-template-columns: 1.5fr 3fr 1fr 1fr 1fr 0.5fr;
+    overflow: hidden;
+    min-width: 0;
+    padding: 10px; 
+    color: var(--clr-primary-hover);
+    transition: .15s ease-in;
+    border-bottom: 2px solid var(--clr-separators);
+    cursor: pointer;
 }
-.notes-list .note h3 {
+.notes-list .note:hover {
+    background-color: var(--clr-background-light);
 }
+.notes-list .header-row {
+    color: var(--clr-text-soft);
+}
+.notes-list .note .note-title {
+    max-height: 1.5em;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+}
+.notes-list .note .note-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30%;
+  height: 1.5em;
+  transition: .15s ease-in;
+  background: linear-gradient(to right, transparent, var(--clr-background-lighter));
+}
+.notes-list .note .note-content {
+    /* display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; */
+    max-height: 1.5em;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+}
+
+.notes-list .note .note-content::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30%;
+  height: 1.5em;
+  transition: .15s ease-in;
+  background: linear-gradient(to right, transparent, var(--clr-background-lighter));
+}
+.notes-list .note:hover .note-content::after, .notes-list .note:hover .note-title::after{
+    opacity: 0; /* fade it out on hover */
+}
+
+.notes-list .note .buttons button{
+    background-color: transparent;
+    border: none;
+    color: var(--clr-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: .15s ease-in;
+    margin: 0px 5px;
+}
+.notes-list .note .buttons button:hover {
+    color: var(--clr-primary-hover);
+}
+.header-row {pointer-events: none;}

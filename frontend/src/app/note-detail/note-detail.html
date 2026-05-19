@@ -1,0 +1,61 @@
+<div class="note-detail-wrapper">
+  <div class="note-detail-container">
+    <div class="note-detail-header">
+      <button (click)="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+      <h2>{{ isNewNote() ? 'New Note' : note().title }}</h2>
+      @if (!isNewNote()) {
+        <div class="note-detail-actions">
+          <button (click)="startEdit()"><i class="fa-solid fa-pen-to-square"></i></button>
+          <button (click)="toggleArchive()">
+            <i class="fa-solid" [class]="note().archived ? 'fa-folder-minus' : 'fa-folder-plus'"></i>
+          </button>
+          <button (click)="deleteNote()"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      }
+    </div>
+    @if (isEditing()) {
+      <div class="note-form">
+        <form [formGroup]="noteForm">
+          <input type="text" formControlName="title" placeholder="Title" />
+          <textarea formControlName="content" placeholder="Content"></textarea>
+        </form>
+        <div class="category-editor">
+          <div class="category-tags">
+            @for (cat of editingCategories(); track cat) {
+              <span class="tag">
+                {{ cat }}
+                <button (click)="removeCategory(cat)">×</button>
+              </span>
+            }
+          </div>
+          <div class="category-input">
+            <input
+              type="text"
+              placeholder="Add category..."
+              [value]="newCategory()"
+              (input)="newCategory.set($any($event.target).value)"
+              (keydown.enter)="addCategory(); $event.preventDefault()"
+            />
+            <button (click)="addCategory()">Add</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button (click)="saveNote()" [disabled]="noteForm.invalid">Save</button>
+          <button (click)="isNewNote() ? goBack() : isEditing.set(false)">Cancel</button>
+        </div>
+      </div>
+    } @else {
+      <div class="note-detail-content">
+        <p>{{ note().content }}</p>
+      </div>
+      <div class="note-data">
+        <div class="note-detail-categories">
+          <span>Categories: {{ (note().categories ?? []).map(nc => nc.category.name).join(', ') }}</span>
+        </div>
+        <div class="note-detail-archived">
+          <span> - {{ note().archived ? "Archived" : "Active" }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

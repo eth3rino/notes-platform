@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth';
 
 @Component({
   selector: 'app-login',
@@ -10,7 +11,7 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './login.css',
 })
 export class Login {
-  constructor(private router: Router) { }
+  constructor(private router: Router, private auth: AuthService) { }
 
   loginForm = new FormBuilder().group({ 
     email: ['', [Validators.required, Validators.email]],
@@ -18,6 +19,15 @@ export class Login {
   });
 
   login() {
-    this.router.navigate(['/dashboard']);
+    const { email, password } = this.loginForm.value;
+    this.auth.login(email!, password!).subscribe({
+      next: (res) => {
+        this.auth.saveToken(res.access_token);
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        console.error('Login failed', err);
+      }
+    });
   }
 }

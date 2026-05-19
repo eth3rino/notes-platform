@@ -1,0 +1,43 @@
+.home-wrapper {
+    height: 100%;
+    background-color: var(--clr-background);
+    display: grid;
+    place-items: center;
+}
+.home-container {
+    padding: 50px;
+    display: flex;
+    gap: 50px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.home-title {
+    font-family: "cookie";
+    color: var(--clr-primary-hover);
+    font-size: 10rem;
+}
+hr {
+    width: 100%;
+    color: var(--clr-separators);
+}
+ button {
+    padding: 20px 40px;
+    border-radius: 100px;
+    border: none;
+    font-size: 1.5rem;
+    background-color: var(--clr-primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: 'Poppins';
+}
+ button.disabled {
+    background-color: var(--clr-disabled);
+    pointer-events: none;
+    color: #b3a598;
+}
+ button:hover {
+    background-color: var(--clr-primary-hover);
+}

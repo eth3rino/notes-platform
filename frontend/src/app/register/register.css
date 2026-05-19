@@ -3,10 +3,10 @@
     justify-content: center;
     align-items: center;
     height: 100%;
-    background-color: #e0c5af;
+    background-color: var(--clr-background);
 }
 .register-container {
-    background-color: #f0dac6;
+    background-color: var(--clr-background-light);
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 4px 6px 10px rgba(99, 84, 70, 0.5);
@@ -18,19 +18,19 @@
 }
 
 .register-title {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
+    font-size: 2.2rem;
+    /* margin-bottom: 1rem; */
     font-weight: bold;
-    color: #9e846c;
-    text-transform: uppercase;
-    /* font-family: ; */
-    /* font-style: italic; */
+    color: var(--clr-text-soft);
+    text-transform: capitalize;
+    font-family: 'Cookie';
+
 }
  
 hr {
     width: 100%;
-    border: 1px solid #8a725d;
-    opacity: .3;
+    border: 1px solid var(--clr-separators);
+    /* opacity: .3; */
     margin: 1rem 0;
 }
 
@@ -45,7 +45,7 @@ hr {
 .register-form input {
     padding: 10px 20px;
     border-radius: 100px;
-    border: 2px solid #8a725d;
+    border: 2px solid var(--clr-primary);
     box-shadow: 5px 5px 10px rgba(99, 84, 70, 0.5);
 }
 
@@ -53,15 +53,23 @@ hr {
     padding: 10px 20px;
     border-radius: 100px;
     border: none;
-    background-color: #635446;
+    background-color: var(--clr-primary);
     color: white;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: 0.3s ease;
+}
+.register-form button.disabled {
+    background-color: var(--clr-disabled);
+    pointer-events: none;
+    color: #b3a598;
+}
+.register-form button:hover {
+    background-color: var(--clr-primary-hover);
 }
 
 a {
-    color: #635446;
+    color: var(--clr-primary);
     text-decoration: none;
     font-weight: bold;
     margin-top: 1rem;
@@ -69,4 +77,41 @@ a {
 }  
 a:hover {
     text-decoration: underline;
+}
+
+
+.redirect-to-login {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, .2);
+    display: grid;
+    place-items: center;
+    font-family: 'Poppins';
+}
+.redirect-container {
+    background-color: var(--clr-background-light);
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: space-evenly; */
+    gap: 25px;
+}
+
+.redirect-container .redirect-title {
+    font-weight: bold;
+    color: var(--clr-primary-hover);
+    font-size: 1.5rem;
+}
+.redirect-container .redirect-button {
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: none;
+    background-color: var(--clr-primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
 }

@@ -1,7 +1,7 @@
 <div class="dashboard-wrapper">
     <header class="dashboard-header">
         <h1>Dashboard</h1>
-        <div class="user">{{useremail}}</div>
+        <div class="user">{{user}}</div>
         <button (click)="logout()">Logout</button>
     </header>
     <div class="notes-container">
@@ -12,15 +12,16 @@
                 <button [class.active]="filterArchived() === 'archived'" (click)="filterArchived.set('archived')">Archived</button>
                 <button [class.active]="filterArchived() === 'all'" (click)="filterArchived.set('all')">All</button>
             </div>
-            <select>
+            <select [value]="selectedCategory()" (change)="selectedCategory.set($any($event.target).value)">
                 <option value="">All Categories</option>
                 <option *ngFor="let category of categories()" [value]="category">
                     {{category}}
                 </option>
             </select>
+            <button class="new-note" (click)="createNote()">New Note</button>
         </div>
         <div class="notes-list">
-            <div class="note">
+            <div class="header-row note">
                 <h3>Title</h3>
                 <p>Content</p>
                 <p>Categories</p>
@@ -28,16 +29,15 @@
                 <p>Archived</p>
                 <div class="spacer"></div>
             </div>
-            <div *ngFor="let note of notes()" class="note">
-                <h3>{{note.title}}</h3>
-                <p>{{note.content}}</p>
-                <p>{{note.categories!.map(nc => nc.category.name).join(', ')}}</p>
-                <p>{{note.updatedAt | date:'shortDate'}}</p>
-                <p>{{note.archived ? 'Yes' : 'No'}}</p>
+            <div *ngFor="let note of filteredNotes()" class="note" (click)="openNote(note.id)">
+                <h3 class="note-title">{{note.title}}</h3>
+                <div class="note-content">{{note.content}}</div>
+                <div class="note-categories">{{note.categories!.map(nc => nc.category.name).join(', ')}}</div>
+                <div class="note-updated-at">{{note.updatedAt | date:'shortDate'}}</div>
+                <div class="note-archived">{{note.archived ? 'Yes' : 'No'}}</div>
                 <div class="buttons">
-                    <button (click)="editNote(note)"><i class="fa-solid fa-pen-to-square"></i></button>
-                    <button (click)="toggleArchive(note)"><i class= "fa-solid" [class]="note.archived ? 'fa-folder-minus' : 'fa-folder-plus'"></i></button>
-                    <button (click)="deleteNote(note)"><i class="fa-solid fa-trash"></i></button>
+                    <button (click)="toggleArchive(note); $event.stopPropagation()"><i class= "fa-solid" [class]="note.archived ? 'fa-folder-minus' : 'fa-folder-plus'"></i></button>
+                    <button (click)="deleteNote(note); $event.stopPropagation()"><i class="fa-solid fa-trash"></i></button>
                 </div>
             </div>
         </div>

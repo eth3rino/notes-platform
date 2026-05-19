@@ -1,0 +1,231 @@
+.note-detail-wrapper {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    background-color: var(--clr-background);
+    font-family: 'Poppins';
+    color: var(--clr-primary-hover);
+}
+
+.note-detail-container {
+    background-color: var(--clr-background-light);
+    width: 80%;
+    height: 80%;
+    border-radius: 10px;
+    box-shadow: 4px 4px 10px var(--clr-separators);
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    gap: 20px;
+}
+
+.note-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.note-detail-header h2 {
+    color: var(--clr-primary-hover);
+    margin-right: auto;
+}
+
+.note-detail-header button {
+    background-color: transparent;
+    border: none;
+    color: var(--clr-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: .15s ease-in;
+    margin: 0px 5px;
+}
+
+.note-detail-header button:hover {
+    color: var(--clr-primary-hover);
+}
+
+.note-detail-actions {
+    display: flex;
+    align-items: center;
+}
+
+.note-detail-content {
+    background-color: var(--clr-background-lighter);
+    flex-grow: 1;
+    border-radius: 10px;
+    padding: 20px;
+    color: var(--clr-primary);
+    font-size: 1.1rem;
+    overflow-y: auto;
+}
+
+.note-data {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--clr-primary);
+    font-size: 0.9rem;
+}
+
+.note-detail-categories,
+.note-detail-archived {
+    display: flex;
+    align-items: center;
+}
+
+/* Form */
+.note-form {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 16px;
+}
+
+.note-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.note-form input[type="text"],
+.note-form textarea {
+    background-color: var(--clr-background-lighter);
+    border: 1px solid var(--clr-separators);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--clr-primary-hover);
+    font-family: 'Poppins';
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .15s ease-in;
+}
+
+.note-form input[type="text"]:focus,
+.note-form textarea:focus {
+    border-color: var(--clr-primary);
+}
+
+.note-form textarea {
+    resize: none;
+    min-height: 160px;
+}
+
+/* Category editor */
+.category-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--clr-background-lighter);
+    border: 1px solid var(--clr-separators);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    color: var(--clr-primary);
+}
+
+.tag button {
+    background: transparent;
+    border: none;
+    color: var(--clr-primary);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0;
+    transition: color .15s ease-in;
+}
+
+.tag button:hover {
+    color: var(--clr-primary-hover);
+}
+
+.category-input {
+    display: flex;
+    gap: 8px;
+}
+
+.category-input input[type="text"] {
+    flex: 1;
+    background-color: var(--clr-background-lighter);
+    border: 1px solid var(--clr-separators);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--clr-primary-hover);
+    font-family: 'Poppins';
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color .15s ease-in;
+}
+
+.category-input input[type="text"]:focus {
+    border-color: var(--clr-primary);
+}
+
+.category-input button {
+    background-color: var(--clr-primary);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: var(--clr-background);
+    font-family: 'Poppins';
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color .15s ease-in;
+}
+
+.category-input button:hover {
+    background-color: var(--clr-primary-hover);
+}
+
+/* Form actions */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.form-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-family: 'Poppins';
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color .15s ease-in;
+}
+
+.form-actions button:first-child {
+    background-color: var(--clr-primary);
+    color: var(--clr-background);
+}
+
+.form-actions button:first-child:hover:not(:disabled) {
+    background-color: var(--clr-primary-hover);
+}
+
+.form-actions button:first-child:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-actions button:last-child {
+    background-color: var(--clr-background-lighter);
+    color: var(--clr-primary);
+    border: 1px solid var(--clr-separators);
+}
+
+.form-actions button:last-child:hover {
+    background-color: var(--clr-separators);
+}

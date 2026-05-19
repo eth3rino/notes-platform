@@ -1,13 +1,19 @@
 <div class="register-wrapper">
   <div class="register-container">
-    <p class="register-title">Register for an account</p>
+    <p class="register-title">Make a new account</p>
     <hr>
-    <form [formGroup]="registerForm" class="register-form">
+    <form [formGroup]="registerForm" action="/register" class="register-form">
         <input type="text" placeholder="Email" formControlName="email" />
         <input type="password" placeholder="Password" formControlName="password"  />
-        <button type="submit" [disabled]="!registerForm.valid">Register</button>
+        <button (click)="register()" [class.disabled]="!registerForm.valid" [disabled]="!registerForm.valid">Register</button>
     </form>
     <hr>
     <a routerLink="/login">Already have an account? Log in here</a>
+  </div>
+</div>
+<div class="redirect-to-login" *ngIf="successfulRegistration">
+  <div class="redirect-container">
+    <p class="redirect-title">Account succesfully created!</p>
+    <button class="redirect-button" (click)="redirectToLogin()">Proceed to Log In</button>
   </div>
 </div>
